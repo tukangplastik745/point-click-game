@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Lantern — a point and click game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene" width="1280" height="800" aria-label="A lantern stall at a night market in Yogyakarta at dusk"></canvas>
+
+  <div id="objective">Light the Last Lantern before the procession</div>
+
+  <div id="hotspots">
+    <button class="hotspot" id="hs-lantern" data-hotspot="lantern" style="left:50%;top:41%" aria-label="The Last Lantern">
+      <span class="ring"></span><span class="tag">The Last Lantern</span>
+    </button>
+    <button class="hotspot" id="hs-mbah" data-hotspot="mbah" style="left:68.75%;top:55%" aria-label="Mbah Sari">
+      <span class="ring"></span><span class="tag">Mbah Sari</span>
+    </button>
+    <button class="hotspot tag-above" id="hs-matches" data-hotspot="matches" style="left:29.7%;top:68%" aria-label="Matchbox">
+      <span class="ring"></span><span class="tag">Matchbox</span>
+    </button>
+    <button class="hotspot tag-above" id="hs-oil" data-hotspot="oil" style="left:71.9%;top:67.5%" aria-label="Bottle of coconut oil">
+      <span class="ring"></span><span class="tag">Coconut Oil</span>
+    </button>
+  </div>
+
+  <div id="dialogue" class="hidden" role="status">
+    <div id="speaker">Mbah Sari</div>
+    <div id="line"></div>
+    <div id="continue-hint">click or press Enter to continue</div>
+  </div>
+
+  <div id="inventory" aria-label="Satchel">
+    <span class="inv-label">Satchel</span>
+    <div id="slots"></div>
+    <div id="selected-note"></div>
+  </div>
+
+  <div id="title-screen">
+    <div class="title-card">
+      <div class="title-kicker">A tiny point &amp; click tale</div>
+      <h1>The Last Lantern</h1>
+      <p class="title-story">Dusk settles over the night market of Yogyakarta. The festival
+      procession starts at moonrise — but the Last Lantern, the final lantern
+      your grandmother ever made, has gone out.</p>
+      <p class="title-how">Click the glowing spots to look, talk and take.
+      Pick up what you need, then use it on the lantern.
+      Keyboard: <b>Tab</b> moves between spots, <b>Enter</b> uses one,
+      <b>1</b>–<b>4</b> choose an item from your satchel.</p>
+      <button id="begin-btn">Begin the evening</button>
+    </div>
+  </div>
+
+  <div id="ending-screen" class="hidden">
+    <div class="ending-card">
+      <div class="ending-kicker">The procession can begin</div>
+      <h2>The Last Lantern burns again</h2>
+      <p>Warm light spills across the market, and the first fireflies rise
+      to meet it. Somewhere in the crowd, your grandmother is smiling.</p>
+      <p class="ending-credit">Thank you for playing.</p>
+      <button id="again-btn">Play again</button>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

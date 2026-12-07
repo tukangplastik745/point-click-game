@@ -1,0 +1,129 @@
+/* The Last Lantern — storybook styling for the night-market scene. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #120e26; }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #f5e9d0;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+#stage {
+  position: relative;
+  width: min(100vw, 160vh);
+  aspect-ratio: 1280 / 800;
+  max-height: 100vh;
+  overflow: hidden;
+  background: #1b1440;
+  box-shadow: 0 0 80px rgba(0, 0, 0, .7);
+}
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+#objective {
+  position: absolute; top: 2.2%; left: 50%; transform: translateX(-50%);
+  background: rgba(18, 10, 38, .72); border: 1px solid rgba(255, 196, 110, .55);
+  color: #ffe3ae; font-size: clamp(11px, 1.5vw, 17px); letter-spacing: .04em;
+  padding: .45em 1.1em; border-radius: 999px; white-space: nowrap;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, .45); pointer-events: none;
+}
+
+/* Hotspots: a pulsing glow ring plus a readable name tag. */
+.hotspot {
+  position: absolute; transform: translate(-50%, -50%);
+  width: 52px; height: 52px; border: none; background: transparent;
+  cursor: pointer; padding: 0; z-index: 5;
+}
+.hotspot .ring {
+  position: absolute; inset: 6px; border-radius: 50%;
+  border: 2px solid rgba(255, 214, 130, .95);
+  box-shadow: 0 0 12px 3px rgba(255, 190, 80, .75), inset 0 0 10px rgba(255, 190, 80, .5);
+  animation: pulse 2.2s ease-in-out infinite;
+}
+.hotspot:hover .ring, .hotspot:focus-visible .ring {
+  box-shadow: 0 0 22px 8px rgba(255, 205, 100, .95), inset 0 0 14px rgba(255, 205, 100, .7);
+  border-color: #fff3cf;
+}
+.hotspot:focus-visible { outline: 2px solid #ffe9ad; outline-offset: 4px; border-radius: 50%; }
+.hotspot .tag {
+  position: absolute; left: 50%; top: calc(100% + 2px); transform: translateX(-50%);
+  background: rgba(20, 12, 40, .85); color: #ffe9ad; border: 1px solid rgba(255, 205, 110, .5);
+  font-size: clamp(10px, 1.25vw, 14px); padding: .2em .7em; border-radius: 999px; white-space: nowrap;
+}
+.hotspot.tag-above .tag { top: auto; bottom: calc(100% + 2px); }
+.hotspot.taken { display: none; }
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: .85; }
+  50% { transform: scale(1.18); opacity: 1; }
+}
+
+/* Dialogue box. */
+#dialogue {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  bottom: 11.5%; width: min(78%, 780px); z-index: 8;
+  background: linear-gradient(180deg, rgba(24, 14, 46, .94), rgba(16, 9, 32, .96));
+  border: 1px solid rgba(255, 205, 110, .6); border-radius: 12px;
+  padding: 14px 20px 12px; cursor: pointer;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .55);
+}
+#speaker { color: #ffcf7d; font-weight: bold; font-size: clamp(12px, 1.5vw, 17px); letter-spacing: .05em; margin-bottom: 4px; }
+#line { font-size: clamp(13px, 1.8vw, 20px); line-height: 1.45; min-height: 1.45em; color: #fdf3dd; }
+#continue-hint { text-align: right; font-size: clamp(9px, 1vw, 12px); color: #c9b48a; font-style: italic; margin-top: 4px; }
+
+/* Inventory strip. */
+#inventory {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 8.5%; z-index: 8;
+  display: flex; align-items: center; gap: 14px; padding: 0 18px;
+  background: linear-gradient(180deg, rgba(14, 8, 30, .55), rgba(10, 6, 22, .92));
+  border-top: 1px solid rgba(255, 205, 110, .35);
+}
+.inv-label { color: #ffcf7d; letter-spacing: .14em; text-transform: uppercase; font-size: clamp(10px, 1.3vw, 15px); }
+#slots { display: flex; gap: 10px; }
+.slot {
+  width: clamp(34px, 4.6vw, 52px); height: clamp(34px, 4.6vw, 52px);
+  border: 1px solid rgba(255, 205, 110, .45); border-radius: 9px;
+  background: rgba(255, 220, 150, .08);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.slot.empty { opacity: .45; cursor: default; }
+.slot svg { width: 72%; height: 72%; }
+.slot.selected { border-color: #ffe9ad; background: rgba(255, 205, 110, .28); box-shadow: 0 0 12px rgba(255, 200, 90, .6); }
+.slot:focus-visible { outline: 2px solid #ffe9ad; outline-offset: 2px; }
+#selected-note { color: #ffe9ad; font-style: italic; font-size: clamp(10px, 1.3vw, 15px); }
+
+/* Title and ending overlays. */
+#title-screen, #ending-screen {
+  position: absolute; inset: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 38%, rgba(64, 32, 84, .55), rgba(10, 6, 24, .88) 78%);
+}
+#ending-screen {
+  align-items: flex-end; padding-bottom: 12%;
+  background: radial-gradient(ellipse at 50% 42%, rgba(120, 62, 18, .38), rgba(16, 8, 4, .68) 80%);
+}
+.title-card, .ending-card {
+  text-align: center; max-width: 620px; padding: 28px 34px;
+  background: rgba(18, 10, 38, .55); border: 1px solid rgba(255, 205, 110, .45);
+  border-radius: 16px; box-shadow: 0 12px 50px rgba(0, 0, 0, .6);
+}
+.title-kicker, .ending-kicker { color: #ffcf7d; letter-spacing: .22em; text-transform: uppercase; font-size: clamp(10px, 1.3vw, 14px); margin-bottom: 10px; }
+h1 { font-size: clamp(30px, 5.4vw, 58px); color: #ffe9ad; font-weight: normal; letter-spacing: .02em; margin-bottom: 14px; text-shadow: 0 3px 24px rgba(255, 180, 80, .5); }
+h2 { font-size: clamp(22px, 3.6vw, 38px); color: #ffe9ad; font-weight: normal; margin-bottom: 12px; }
+.title-story, .ending-card p { font-size: clamp(13px, 1.7vw, 18px); line-height: 1.55; color: #f3e7cd; margin-bottom: 12px; }
+.title-how { font-size: clamp(11px, 1.4vw, 14px); color: #cbb98d; line-height: 1.5; margin-bottom: 18px; }
+.title-how b { color: #ffe9ad; }
+#begin-btn, #again-btn {
+  font-family: Georgia, serif; font-size: clamp(14px, 1.8vw, 19px);
+  color: #2a1608; background: linear-gradient(180deg, #ffd98a, #f0a83e);
+  border: none; border-radius: 999px; padding: .6em 1.6em; cursor: pointer;
+  box-shadow: 0 4px 22px rgba(240, 168, 62, .55);
+}
+#begin-btn:hover, #again-btn:hover { filter: brightness(1.08); }
+#begin-btn:focus-visible, #again-btn:focus-visible { outline: 3px solid #fff3cf; outline-offset: 3px; }
+.ending-credit { font-style: italic; color: #d8c49a; }
+
+#toast {
+  position: absolute; top: 12%; left: 50%; transform: translateX(-50%); z-index: 9;
+  background: rgba(20, 12, 40, .9); border: 1px solid rgba(255, 205, 110, .5);
+  color: #ffe9ad; padding: .5em 1.1em; border-radius: 999px; font-size: clamp(11px, 1.4vw, 15px);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .5); pointer-events: none;
+}
+.hidden { display: none !important; }
